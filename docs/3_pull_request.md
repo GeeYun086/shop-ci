@@ -12,6 +12,7 @@
 git switch -c day18-cancel-test
 ```
 
+#생략
 - [ ] TODO 5: `shop-ci` 폴더에서 Codex 를 열고, 아래 요청문으로 주문 취소 테스트 더하기
 
   ```text
