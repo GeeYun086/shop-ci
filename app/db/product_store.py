@@ -35,8 +35,12 @@ def decrease_stock(connection: sqlite3.Connection, product_number: int, quantity
     """재고가 충분하면 줄이고 True 를, 모자라면 그대로 두고 False 를 돌려줍니다."""
     logger.info("상품 %s번의 재고를 %s개 줄입니다", product_number, quantity)
     # 재고 확인과 줄이기를 SQL 하나로 합니다. 나누면 두 사람이 동시에 주문할 때 재고보다 많이 팔 수 있습니다
+    #updated = connection.execute(
+    #    "UPDATE products SET stock = stock - ? WHERE product_number = ? AND stock >= ?",
+    #    (quantity, product_number, quantity),
+    #)
     updated = connection.execute(
-        "UPDATE products SET stock = stock - ? WHERE product_number = ? AND stock >= ?",
+        "UPDATE products SET stock = stock - ? WHERE product_number = ? AND stock > ?",
         (quantity, product_number, quantity),
     )
     return updated.rowcount == 1
